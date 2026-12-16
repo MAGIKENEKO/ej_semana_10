@@ -7,17 +7,17 @@ import React, { useCallback, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import { Button, IconButton, Text } from "react-native-paper";
 
-export type DetalleLugarprops = {
+type DetalleLugarParams = {
   id: string;
 };
 
 export default function DetalleLugar() {
   const router = useRouter();
-  const [lugar, setLugar] = useState<LugarCompleto | undefined>();
-  const { id } = useLocalSearchParams<DetalleLugarprops>();
+  const [lugar, setLugar] = useState<LugarCompleto | undefined>(undefined);
+  const { id } = useLocalSearchParams<DetalleLugarParams>();
   console.log(id);
 
-  function inizializarLugarCompleto() {
+  function inicializarLugarCompleto() {
     cargarLugarCompleto(id)
       .then((lugarCargado) => setLugar(lugarCargado))
       .catch((error) => Alert.alert("Error", error.message));
@@ -51,7 +51,7 @@ export default function DetalleLugar() {
 
   useFocusEffect(
     useCallback(() => {
-      inizializarLugarCompleto();
+      inicializarLugarCompleto();
     }, []),
   );
 
@@ -59,6 +59,9 @@ export default function DetalleLugar() {
     <View style={GlobalStyles.contenedor}>
       {lugar !== undefined && (
         <ScrollView>
+          <Text variant="titleLarge" style={GlobalStyles.titulo}>
+            {lugar.nombre}
+          </Text>
           <Image
             source={{ uri: lugar.foto }}
             contentFit="cover"

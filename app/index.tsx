@@ -2,26 +2,22 @@ import TarjetaLugar from "@/components/TarjetaLugar";
 import { Lugares } from "@/model/Lugar";
 import { cargarLugares } from "@/service/LugarService";
 import { GlobalStyles } from "@/styles/GlobalStyles";
-import { Link, router, useFocusEffect } from "expo-router";
+import { Link, useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 import { Alert, FlatList, Pressable, StyleSheet, View } from "react-native";
-import { IconButton } from "react-native-paper";
+import { IconButton, Text } from "react-native-paper";
 
 export default function index() {
   const [listaLugares, setListaLugares] = useState<Lugares>([]);
+  const router = useRouter();
 
-  async function inicializarListaLugares() {
-    try {
-      const lista = await cargarLugares();
-      setListaLugares(lista);
-    } catch (error) {
-      Alert.alert("Error", (error as Error).message);
-    }
+  function inicializarListaLugares() {
+    cargarLugares()
+      .then((lista) => setListaLugares(lista))
+      .catch((error) => Alert.alert("Error", error.message));
   }
 
-  useEffect(() => {
-    inicializarListaLugares();
-  }, []);
+  useEffect(inicializarListaLugares, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -30,6 +26,9 @@ export default function index() {
   );
   return (
     <View style={GlobalStyles.contenedor}>
+      <Text variant="titleLarge" style={GlobalStyles.titulo}>
+        Lugares del Mundo
+      </Text>
       <FlatList
         data={listaLugares}
         keyExtractor={(lugar) => lugar.id.toString()}

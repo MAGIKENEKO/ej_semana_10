@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import { Button, Text, TextInput } from "react-native-paper";
 
-type EditorLugarProps = {
+type EditorLugarParams = {
   lugar?: string;
 };
 
@@ -15,19 +15,19 @@ export default function EditorLugar() {
   const router = useRouter();
   const [nombre, setNombre] = useState("");
   const [pais, setPais] = useState("");
-  const [ciudad, SetCiudad] = useState("");
+  const [ciudad, setCiudad] = useState("");
   const [urlFoto, setUrlFoto] = useState("");
-  const [descripccion, setDescripccion] = useState("");
+  const [descripcion, setDescripcion] = useState("");
   const [lugarEditado, setLugarEditado] = useState<LugarCompleto | undefined>(
     undefined,
   );
 
-  const { lugar } = useLocalSearchParams<EditorLugarProps>();
+  const { lugar } = useLocalSearchParams<EditorLugarParams>();
   console.log(lugar);
 
   function botonAceptarPulsado() {
     if (lugarEditado === undefined) {
-      crearLugar(nombre, pais, ciudad, urlFoto, descripccion)
+      crearLugar(nombre, pais, ciudad, urlFoto, descripcion)
         .then(() => router.back())
         .catch((error) => Alert.alert("Error", error.message));
     } else {
@@ -37,7 +37,7 @@ export default function EditorLugar() {
         pais,
         ciudad,
         urlFoto,
-        descripccion,
+        descripcion,
       )
         .then(() => router.back())
         .catch((error) => Alert.alert("Error", error.message));
@@ -52,9 +52,9 @@ export default function EditorLugar() {
     setLugarEditado(lugarRecuperado);
     setNombre(lugarRecuperado.nombre);
     setPais(lugarRecuperado.pais);
-    SetCiudad(lugarRecuperado.ciudad);
+    setCiudad(lugarRecuperado.ciudad);
     setUrlFoto(lugarRecuperado.foto);
-    setDescripccion(lugarRecuperado.descripcion);
+    setDescripcion(lugarRecuperado.descripcion);
   }
 
   useEffect(() => {
@@ -65,7 +65,7 @@ export default function EditorLugar() {
     <View style={GlobalStyles.contenedor}>
       <ScrollView>
         <Text variant="titleLarge" style={GlobalStyles.titulo}>
-          {lugarEditado === undefined ? "Nuevo lugar" : "Editar lugar"}
+          {lugarEditado === undefined ? "Nuevo Lugar" : "Editar Lugar"}
         </Text>
         <Image
           source={
@@ -92,7 +92,7 @@ export default function EditorLugar() {
             mode="outlined"
             label="Ciudad"
             value={ciudad}
-            onChangeText={SetCiudad}
+            onChangeText={setCiudad}
           />
           <TextInput
             mode="outlined"
@@ -103,8 +103,8 @@ export default function EditorLugar() {
           <TextInput
             mode="outlined"
             label="Descripción"
-            value={descripccion}
-            onChangeText={setDescripccion}
+            value={descripcion}
+            onChangeText={setDescripcion}
             multiline={true}
             style={styles.descripcion}
           />
@@ -113,7 +113,7 @@ export default function EditorLugar() {
           Aceptar
         </Button>
         <Button
-          mode="contained"
+          mode="outlined"
           onPress={() => {
             router.back();
           }}
